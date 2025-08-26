@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serene Resort and Spa - Luxury Hotel Booking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.9) 0%, rgba(5, 150, 105, 0.9) 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.7) 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active {
+            display: flex;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 16px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+        }
+        
+        .booking-form {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        }
+        
+        .social-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 100;
+        }
+        
+        .tiktok-btn {
+            background: linear-gradient(135deg, #ff0050 0%, #000000 100%);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .amenity-icon:hover {
+            transform: scale(1.1);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body class="font-inter bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg fixed w-full top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <!-- Custom Resort Logo -->
+                    <div class="flex items-center">
+                        <svg width="50" height="70" viewBox="0 0 100 140" class="mr-3">
+                            <defs>
+                                <style>
+                                    .logo-gold { fill: #d4af37; }
+                                    .logo-text { font-family: 'Playfair Display', serif; font-weight: 700; }
+                                </style>
+                            </defs>
+                            
+                            <!-- Sun (half circle with rays) centered -->
+                            <path d="M50 35 A15 15 0 0 1 80 35 Z" class="logo-gold"/>
+                            
+                            <!-- Sun rays -->
+                            <g class="logo-gold">
+                                <!-- Center ray -->
+                                <path d="M65 18 Q65 14 65 10" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <!-- Left rays -->
+                                <path d="M57 20 Q55 17 53 14" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M73 20 Q75 17 77 14" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M51 25 Q48 23 45 21" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M79 25 Q82 23 85 21" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M48 32 Q45 30 42 28" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                                <path d="M82 32 Q85 30 88 28" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            </g>
+                            
+                            <!-- Three wavy lines (water) centered -->
+                            <!-- Top wave (thickest) -->
+                            <path d="M25 45 Q40 40 50 45 Q60 50 75 45 Q85 40 95 45" stroke="#d4af37" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <!-- Middle wave -->
+                            <path d="M20 52 Q35 48 45 52 Q55 56 70 52 Q80 48 90 52" stroke="#d4af37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <!-- Bottom wave (thinnest) -->
+                            <path d="M15 59 Q30 56 40 59 Q50 62 65 59 Q75 56 85 59" stroke="#d4af37" stroke-width="2" fill="none" stroke-linecap="round"/>
+                            
+                            <!-- Main Text: SERENE -->
+                            <text x="50" y="85" text-anchor="middle" class="logo-gold logo-text" font-size="14" letter-spacing="1.5px">SERENE</text>
+                            
+                            <!-- Sub Text: RESORT & SPA HOTEL -->
+                            <text x="50" y="98" text-anchor="middle" class="logo-gold logo-text" font-size="6" letter-spacing="0.8px" font-weight="400">RESORT & SPA HOTEL</text>
+                        </svg>
+                        
+                        <!-- Resort Name Text -->
+                        <div class="ml-2">
+                            <h1 class="font-playfair text-xl font-bold text-gray-800" style="color: #d4af37;">SERENE</h1>
+                            <p class="font-playfair text-sm text-gray-600 -mt-1" style="color: #d4af37;">RESORT & SPA HOTEL</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-emerald-600 transition-colors">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-emerald-600 transition-colors">About</a>
+                    <a href="#rooms" class="text-gray-700 hover:text-emerald-600 transition-colors">Rooms</a>
+                    <a href="#spa" class="text-gray-700 hover:text-emerald-600 transition-colors">Spa</a>
+                    <a href="#dining" class="text-gray-700 hover:text-emerald-600 transition-colors">Dining</a>
+                    <a href="#offers" class="text-gray-700 hover:text-emerald-600 transition-colors">Offers</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-emerald-600 transition-colors">Gallery</a>
+                    <button onclick="openBooking('', 0)" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Luxury Resort" class="w-full h-full object-cover" onerror="this.src='https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'; this.alt='Resort Pool View';">
+        </div>
+        <div class="absolute inset-0 bg-black bg-opacity-40 z-10"></div>
+        <div class="relative text-center text-white z-20 max-w-4xl mx-auto px-4">
+            <h1 class="font-playfair text-5xl md:text-7xl font-bold mb-6">Welcome to Serene Resort Hotel</h1>
+            <p class="text-xl md:text-2xl mb-8 opacity-90">Experience luxury and tranquility at Ghana's premier resort destination</p>
+            <button onclick="openBooking('', 0)" class="bg-white text-emerald-600 px-8 py-4 rounded-full text-lg font-semibold hover:bg-gray-100 transition-colors inline-block">Reserve Your Stay</button>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div>
+                    <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-6">About Serene Resort & Spa Hotel</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Nestled in the heart of Accra Labadi, Ghana, Serene Resort & Spa Hotel stands as a beacon of luxury and tranquility. Our resort combines traditional Ghanaian hospitality with world-class amenities to create an unforgettable experience for every guest.
+                    </p>
+                    <p class="text-gray-600 mb-6">
+                        Since our establishment, we have been committed to providing exceptional service, luxurious accommodations, and authentic cultural experiences. Our team of dedicated professionals ensures that every moment of your stay is filled with comfort, relaxation, and memorable experiences.
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">50+</div>
+                            <div class="text-gray-600">Luxury Rooms & Suites</div>
+                        </div>
+                        <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">5★</div>
+                            <div class="text-gray-600">Premium Service Rating</div>
+                        </div>
+                        <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">24/7</div>
+                            <div class="text-gray-600">Concierge Service</div>
+                        </div>
+                        <div class="text-center p-4 bg-emerald-50 rounded-lg">
+                            <div class="text-3xl font-bold text-emerald-600 mb-2">100%</div>
+                            <div class="text-gray-600">Guest Satisfaction</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="openBooking('', 0)" class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors">Book Your Stay</button>
+                        <a href="#gallery" class="border border-emerald-600 text-emerald-600 px-6 py-3 rounded-lg hover:bg-emerald-50 transition-colors">View Gallery</a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Resort Lobby" class="rounded-2xl shadow-xl w-full h-96 object-cover" onerror="this.src='https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'; this.alt='Resort Interior';">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-lg">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center">
+                                <i class="fas fa-award text-emerald-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold text-gray-900">Award Winning</div>
+                                <div class="text-sm text-gray-600">Luxury Resort</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Luxurious Accommodations</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Choose from our carefully designed rooms and suites, each offering comfort and elegance</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Deluxe Room -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Deluxe Room" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Deluxe Room</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Spacious room with modern amenities, king-size bed, and garden view</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-600">₵450/night</span>
+                            <button onclick="openBooking('Deluxe Room', 450)" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">Select</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Suite -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Executive Suite" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Executive Suite</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Luxury suite with separate living area, premium amenities, and ocean view</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-600">₵750/night</span>
+                            <button onclick="openBooking('Executive Suite', 750)" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">Select</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Presidential Suite -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-64 relative">
+                        <img src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Presidential Suite" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Presidential Suite</h3>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Ultimate luxury with private terrace, jacuzzi, and personalized service</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-emerald-600">₵1,200/night</span>
+                            <button onclick="openBooking('Presidential Suite', 1200)" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition-colors">Select</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Spa & Wellness Section -->
+    <section id="spa" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Spa & Wellness</h2>
+                <p class="text-xl text-gray-600">Rejuvenate your mind, body, and soul with our world-class spa treatments</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center mb-16">
+                <div>
+                    <h3 class="font-playfair text-3xl font-bold text-gray-900 mb-6">Serene Spa Experience</h3>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Our award-winning spa combines ancient healing traditions with modern wellness techniques. Experience tranquility in our serene treatment rooms overlooking tropical gardens.
+                    </p>
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-leaf text-emerald-600"></i>
+                            </div>
+                            <span class="text-gray-700">Organic & Natural Products</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-user-md text-emerald-600"></i>
+                            </div>
+                            <span class="text-gray-700">Certified Therapists</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                                <i class="fas fa-clock text-emerald-600"></i>
+                            </div>
+                            <span class="text-gray-700">Open Daily 8AM - 8PM</span>
+                        </div>
+                    </div>
+                    <button onclick="openSpaBooking()" class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors">Book Spa Treatment</button>
+                </div>
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Spa Treatment Room" class="rounded-2xl shadow-xl w-full h-96 object-cover" onerror="this.src='https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'; this.alt='Spa Relaxation Area';">
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Massage Treatments -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-hands text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Massage Therapy</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li>• Swedish Massage - ₵200</li>
+                        <li>• Deep Tissue Massage - ₵250</li>
+                        <li>• Hot Stone Massage - ₵300</li>
+                        <li>• Couples Massage - ₵500</li>
+                    </ul>
+                    <button onclick="openSpaBooking('Massage Therapy')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">Book Treatment</button>
+                </div>
+
+                <!-- Facial Treatments -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-spa text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Facial Treatments</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li>• Hydrating Facial - ₵150</li>
+                        <li>• Anti-Aging Facial - ₵200</li>
+                        <li>• Gold Facial - ₵350</li>
+                        <li>• Men's Facial - ₵180</li>
+                    </ul>
+                    <button onclick="openSpaBooking('Facial Treatment')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">Book Treatment</button>
+                </div>
+
+                <!-- Wellness Packages -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-heart text-emerald-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-center mb-4">Wellness Packages</h3>
+                    <ul class="space-y-2 text-gray-600 mb-6">
+                        <li>• Half Day Retreat - ₵400</li>
+                        <li>• Full Day Spa - ₵650</li>
+                        <li>• Honeymoon Package - ₵800</li>
+                        <li>• Detox Program - ₵1200</li>
+                    </ul>
+                    <button onclick="openSpaBooking('Wellness Package')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">Book Package</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dining Section -->
+    <section id="dining" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Dining & Restaurants</h2>
+                <p class="text-xl text-gray-600">Savor exquisite flavors from around the world</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-3 gap-8">
+                <!-- Main Restaurant -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Main Restaurant" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Serene Restaurant</h3>
+                            <p class="text-sm opacity-90">Fine Dining</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">International cuisine with local Ghanaian specialties</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">Open: 6:30 AM - 10:30 PM</span>
+                            <span class="text-emerald-600 font-semibold">₵80-200/person</span>
+                        </div>
+                        <button onclick="openMenu('main')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Pool Bar -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1572116469696-31de0f17cc34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Pool Bar" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Aqua Bar</h3>
+                            <p class="text-sm opacity-90">Poolside Dining</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">Light meals, cocktails, and refreshing beverages</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">Open: 10:00 AM - 8:00 PM</span>
+                            <span class="text-emerald-600 font-semibold">₵30-120/person</span>
+                        </div>
+                        <button onclick="openMenu('bar')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">View Menu</button>
+                    </div>
+                </div>
+
+                <!-- Room Service -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="h-48 relative">
+                        <img src="https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Room Service" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <h3 class="text-xl font-semibold">Room Service</h3>
+                            <p class="text-sm opacity-90">In-Room Dining</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4">24/7 room service with full menu selection</p>
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="text-sm text-gray-500">Available: 24/7</span>
+                            <span class="text-emerald-600 font-semibold">₵50-250/person</span>
+                        </div>
+                        <button onclick="openMenu('room')" class="w-full bg-emerald-600 text-white py-2 rounded-lg hover:bg-emerald-700 transition-colors">View Menu</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Activities & Experiences</h2>
+                <p class="text-xl text-gray-600">Create unforgettable memories with our curated experiences</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Water Sports -->
+                <div class="text-center cursor-pointer card-hover" onclick="openActivityDetails('water')">
+                    <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-swimmer text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Water Sports</h3>
+                    <p class="text-gray-600 text-sm">Swimming, water aerobics, pool games</p>
+                </div>
+
+                <!-- Cultural Tours -->
+                <div class="text-center cursor-pointer card-hover" onclick="openActivityDetails('cultural')">
+                    <div class="w-20 h-20 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-landmark text-orange-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Cultural Tours</h3>
+                    <p class="text-gray-600 text-sm">Local markets, historical sites, art galleries</p>
+                </div>
+
+                <!-- Fitness & Wellness -->
+                <div class="text-center cursor-pointer card-hover" onclick="openActivityDetails('fitness')">
+                    <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-dumbbell text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fitness & Yoga</h3>
+                    <p class="text-gray-600 text-sm">Gym, yoga classes, meditation sessions</p>
+                </div>
+
+                <!-- Entertainment -->
+                <div class="text-center cursor-pointer card-hover" onclick="openActivityDetails('entertainment')">
+                    <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-music text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Entertainment</h3>
+                    <p class="text-gray-600 text-sm">Live music, cultural shows, game nights</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section id="offers" class="py-20 bg-emerald-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Special Offers & Packages</h2>
+                <p class="text-xl text-gray-600">Exclusive deals for an unforgettable stay</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Honeymoon Package -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-pink-500 to-rose-500 text-white p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Honeymoon Package</h3>
+                            <i class="fas fa-heart text-2xl"></i>
+                        </div>
+                        <p class="text-pink-100 mb-4">Perfect romantic getaway for newlyweds</p>
+                        <div class="text-2xl font-bold">₵2,500 <span class="text-lg font-normal">/3 nights</span></div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li>• Executive Suite with ocean view</li>
+                            <li>• Couples spa treatment</li>
+                            <li>• Romantic dinner for two</li>
+                            <li>• Champagne & flowers</li>
+                            <li>• Late checkout</li>
+                        </ul>
+                        <button onclick="openBooking('Honeymoon Package', 2500)" class="w-full bg-pink-500 text-white py-2 rounded-lg hover:bg-pink-600 transition-colors">Book Package</button>
+                    </div>
+                </div>
+
+                <!-- Family Fun Package -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-blue-500 to-cyan-500 text-white p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Family Fun Package</h3>
+                            <i class="fas fa-users text-2xl"></i>
+                        </div>
+                        <p class="text-blue-100 mb-4">Perfect for families with children</p>
+                        <div class="text-2xl font-bold">₵1,800 <span class="text-lg font-normal">/2 nights</span></div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li>• Family room for up to 4 guests</li>
+                            <li>• Kids eat free (under 12)</li>
+                            <li>• Pool activities & games</li>
+                            <li>• Cultural tour included</li>
+                            <li>• Welcome gift for kids</li>
+                        </ul>
+                        <button onclick="openBooking('Family Fun Package', 1800)" class="w-full bg-blue-500 text-white py-2 rounded-lg hover:bg-blue-600 transition-colors">Book Package</button>
+                    </div>
+                </div>
+
+                <!-- Wellness Retreat -->
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden">
+                    <div class="bg-gradient-to-r from-green-500 to-emerald-500 text-white p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <h3 class="text-xl font-semibold">Wellness Retreat</h3>
+                            <i class="fas fa-leaf text-2xl"></i>
+                        </div>
+                        <p class="text-green-100 mb-4">Rejuvenate your mind, body & soul</p>
+                        <div class="text-2xl font-bold">₵3,200 <span class="text-lg font-normal">/5 nights</span></div>
+                    </div>
+                    <div class="p-6">
+                        <ul class="space-y-2 text-gray-600 mb-6">
+                            <li>• Deluxe room with garden view</li>
+                            <li>• Daily spa treatments</li>
+                            <li>• Yoga & meditation classes</li>
+                            <li>• Healthy meal plan</li>
+                            <li>• Wellness consultation</li>
+                        </ul>
+                        <button onclick="openBooking('Wellness Retreat', 3200)" class="w-full bg-green-500 text-white py-2 rounded-lg hover:bg-green-600 transition-colors">Book Package</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section id="amenities" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">World-Class Amenities</h2>
+                <p class="text-xl text-gray-600">Indulge in our premium facilities designed for your comfort and enjoyment</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Swimming Pool -->
+                <div class="text-center cursor-pointer card-hover" onclick="openGallery('pool')">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden amenity-icon">
+                        <svg width="40" height="40" viewBox="0 0 100 100" class="text-emerald-600">
+                            <!-- Pool water -->
+                            <ellipse cx="50" cy="60" rx="40" ry="25" fill="#3b82f6" opacity="0.8"/>
+                            <ellipse cx="50" cy="55" rx="35" ry="20" fill="#60a5fa" opacity="0.6"/>
+                            
+                            <!-- Pool edge -->
+                            <ellipse cx="50" cy="60" rx="40" ry="25" fill="none" stroke="#6b7280" stroke-width="3"/>
+                            
+                            <!-- Water ripples -->
+                            <ellipse cx="35" cy="50" rx="8" ry="4" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.7"/>
+                            <ellipse cx="65" cy="65" rx="6" ry="3" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.5"/>
+                            
+                            <!-- Pool ladder -->
+                            <rect x="75" y="45" width="3" height="20" fill="#9ca3af"/>
+                            <rect x="72" y="50" width="9" height="2" fill="#9ca3af"/>
+                            <rect x="72" y="58" width="9" height="2" fill="#9ca3af"/>
+                            
+                            <!-- Sun reflection -->
+                            <circle cx="45" cy="45" r="3" fill="#fbbf24" opacity="0.8"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Swimming Pool</h3>
+                    <p class="text-gray-600">Olympic-size pool with poolside bar and stunning views</p>
+                </div>
+                
+                <!-- Fine Dining -->
+                <div class="text-center cursor-pointer card-hover" onclick="openGallery('restaurant')">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden amenity-icon">
+                        <svg width="40" height="40" viewBox="0 0 100 100" class="text-emerald-600">
+                            <!-- Plate -->
+                            <circle cx="50" cy="50" r="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="2"/>
+                            <circle cx="50" cy="50" r="25" fill="#ffffff"/>
+                            
+                            <!-- Food items -->
+                            <circle cx="40" cy="45" r="6" fill="#ef4444"/>
+                            <circle cx="60" cy="45" r="5" fill="#22c55e"/>
+                            <ellipse cx="50" cy="60" rx="8" ry="4" fill="#f59e0b"/>
+                            
+                            <!-- Fork -->
+                            <rect x="15" y="30" width="2" height="25" fill="#6b7280"/>
+                            <rect x="13" y="28" width="6" height="2" fill="#6b7280"/>
+                            <rect x="13" y="25" width="2" height="5" fill="#6b7280"/>
+                            <rect x="17" y="25" width="2" height="5" fill="#6b7280"/>
+                            
+                            <!-- Knife -->
+                            <rect x="83" y="30" width="2" height="25" fill="#6b7280"/>
+                            <path d="M82 28 L86 28 L85 25 L83 25 Z" fill="#6b7280"/>
+                            
+                            <!-- Wine glass -->
+                            <path d="M75 65 L75 80 M70 80 L80 80" stroke="#6b7280" stroke-width="2" fill="none"/>
+                            <path d="M72 65 Q75 60 78 65 L77 70 L73 70 Z" fill="#dc2626" opacity="0.7"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Fine Dining</h3>
+                    <p class="text-gray-600">Award-winning restaurant serving local and international cuisine</p>
+                </div>
+                
+                <!-- Luxury Spa -->
+                <div class="text-center cursor-pointer card-hover" onclick="openGallery('spa')">
+                    <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 overflow-hidden amenity-icon">
+                        <svg width="40" height="40" viewBox="0 0 100 100" class="text-emerald-600">
+                            <!-- Lotus flower -->
+                            <g transform="translate(50,50)">
+                                <!-- Outer petals -->
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(0)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(45)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(90)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(135)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(180)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(225)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(270)"/>
+                                <ellipse cx="0" cy="-15" rx="8" ry="15" fill="#f8fafc" stroke="#10b981" stroke-width="1" transform="rotate(315)"/>
+                                
+                                <!-- Inner petals -->
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(22.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(67.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(112.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(157.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(202.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(247.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(292.5)"/>
+                                <ellipse cx="0" cy="-10" rx="5" ry="10" fill="#ffffff" stroke="#059669" stroke-width="1" transform="rotate(337.5)"/>
+                                
+                                <!-- Center -->
+                                <circle cx="0" cy="0" r="4" fill="#fbbf24"/>
+                            </g>
+                            
+                            <!-- Spa stones -->
+                            <ellipse cx="25" cy="75" rx="6" ry="4" fill="#6b7280"/>
+                            <ellipse cx="35" cy="78" rx="5" ry="3" fill="#9ca3af"/>
+                            <ellipse cx="45" cy="76" rx="4" ry="3" fill="#6b7280"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-2">Luxury Spa</h3>
+                    <p class="text-gray-600">Full-service spa with traditional and modern treatments</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">Resort Gallery</h2>
+                <p class="text-xl text-gray-600">Discover the beauty and elegance of our resort</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Room Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('rooms')">
+                    <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Luxury Rooms" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Luxury Rooms</span>
+                    </div>
+                </div>
+
+                <!-- Restaurant Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('restaurant')">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Fine Dining Restaurant" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Fine Dining Restaurant</span>
+                    </div>
+                </div>
+
+                <!-- Pool Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('pool')">
+                    <img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Swimming Pool & Deck" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Swimming Pool & Deck</span>
+                    </div>
+                </div>
+
+                <!-- Spa Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('spa')">
+                    <img src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Luxury Spa" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Luxury Spa</span>
+                    </div>
+                </div>
+
+                <!-- Exterior Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('exterior')">
+                    <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Resort Exterior" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Resort Exterior</span>
+                    </div>
+                </div>
+
+                <!-- Gardens Gallery -->
+                <div class="gallery-item h-64" onclick="openGallery('gardens')">
+                    <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Tropical Gardens" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="gallery-overlay">
+                        <span class="text-xl font-semibold">Tropical Gardens</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews Section -->
+    <section id="reviews" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-playfair text-4xl font-bold text-gray-900 mb-4">What Our Guests Say</h2>
+                <p class="text-xl text-gray-600">Read testimonials from our satisfied guests</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">SA</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Sarah Anderson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Absolutely stunning resort! The service was impeccable and the rooms were luxurious. The spa treatments were divine and the staff went above and beyond to make our stay memorable. Will definitely return!"</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Executive Suite • August 2025</div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">MJ</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Michael Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Perfect location with breathtaking views! The pool area is fantastic and the restaurant serves amazing local cuisine. The staff's attention to detail and warm hospitality made this the best vacation we've ever had."</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Presidential Suite • July 2025</div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">EB</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Emily Brown</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"An oasis of tranquility! From the moment we arrived, we felt pampered and relaxed. The gardens are beautiful, the amenities are top-notch, and the concierge service helped us plan the perfect itinerary."</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Deluxe Room • August 2025</div>
+                </div>
+
+                <!-- Review 4 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">DW</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">David Wilson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Exceptional experience from start to finish! The resort combines luxury with authentic Ghanaian culture beautifully. Every meal was a culinary delight and the sunset views from our balcony were unforgettable."</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Executive Suite • July 2025</div>
+                </div>
+
+                <!-- Review 5 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">LT</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">Lisa Thompson</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"A true gem in Ghana! The resort exceeded all our expectations. The spa treatments were incredibly relaxing, the pool area is paradise, and the staff made us feel like royalty throughout our entire stay."</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Presidential Suite • August 2025</div>
+                </div>
+
+                <!-- Review 6 -->
+                <div class="card-hover bg-gray-50 p-6 rounded-2xl shadow-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                            <span class="text-emerald-600 font-bold text-lg">JM</span>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">James Miller</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 italic">"Outstanding hospitality and world-class facilities! The attention to detail in every aspect of the resort is remarkable. From the beautifully appointed rooms to the exceptional dining experiences, everything was perfect."</p>
+                    <div class="mt-4 text-sm text-gray-500">Stayed in Deluxe Room • July 2025</div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <div class="inline-flex items-center bg-emerald-50 px-6 py-3 rounded-full">
+                    <div class="flex text-yellow-400 mr-3">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="text-emerald-800 font-semibold">4.9/5 Average Rating from 200+ Reviews</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="font-playfair text-2xl font-bold mb-4">Serene Resort Hotel & Spa</h3>
+                    <p class="text-gray-300 mb-4">Experience luxury and tranquility at Ghana's premier resort destination.</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/share/1Co1JmdLQj/?mibextid=wwXIfr" target="_blank" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="https://www.tiktok.com/@serene.resort.and?_t=ZM-8yhmDopONIG&_r=1" target="_blank" class="text-gray-300 hover:text-white transition-colors">
+                            <i class="fab fa-tiktok text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact Info</h4>
+                    <p class="text-gray-300 mb-2">
+                        <i class="fas fa-envelope mr-2"></i>
+                        sereneresortandspa@gmail.com
+                    </p>
+                    <p class="text-gray-300 mb-2">
+                        <i class="fas fa-phone mr-2"></i>
+                        +233 552729523
+                    </p>
+                    <p class="text-gray-300 mb-4">
+                        <i class="fas fa-map-marker-alt mr-2"></i>
+                        Accra Labadi, Ghana
+                    </p>
+                    <div class="text-gray-300">
+                        <h5 class="text-sm font-semibold mb-2 text-white">
+                            <i class="fas fa-clock mr-2"></i>Working Hours
+                        </h5>
+                        <div class="text-sm space-y-1">
+                            <p>Monday: 8am – 7pm</p>
+                            <p>Tuesday: 8am – 5pm</p>
+                            <p>Wednesday: 8am – 5pm</p>
+                            <p>Thursday: 8am – 7pm</p>
+                            <p>Friday: 8am – 5pm</p>
+                            <p>Saturday: 8am – 5pm</p>
+                            <p>Sunday: 8am – 5pm</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">About</a></li>
+                        <li><a href="#rooms" class="text-gray-300 hover:text-white transition-colors">Rooms</a></li>
+                        <li><a href="#spa" class="text-gray-300 hover:text-white transition-colors">Spa & Wellness</a></li>
+                        <li><a href="#dining" class="text-gray-300 hover:text-white transition-colors">Dining</a></li>
+                        <li><a href="#offers" class="text-gray-300 hover:text-white transition-colors">Special Offers</a></li>
+                        <li><a href="#gallery" class="text-gray-300 hover:text-white transition-colors">Gallery</a></li>
+                        <li><button onclick="openBooking('', 0)" class="text-gray-300 hover:text-white transition-colors text-left">Book Now</button></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2025 Serene Resort Hotel & Spa. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Social Buttons -->
+    <div class="social-float flex flex-col space-y-3">
+        <a href="https://www.facebook.com/share/1Co1JmdLQj/?mibextid=wwXIfr" target="_blank" class="w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all" style="background: #1877f2;">
+            <i class="fab fa-facebook text-xl"></i>
+        </a>
+        <a href="https://www.tiktok.com/@serene.resort.and?_t=ZM-8yhmDopONIG&_r=1" target="_blank" class="tiktok-btn w-14 h-14 rounded-full flex items-center justify-center text-white shadow-lg hover:shadow-xl transition-all">
+            <i class="fab fa-tiktok text-xl"></i>
+        </a>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content p-8 max-w-4xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 id="galleryTitle" class="text-2xl font-bold"></h3>
+                <button onclick="closeGallery()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            <div id="galleryContent" class="grid md:grid-cols-2 gap-4">
+                <!-- Gallery images will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content p-8 max-w-4xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Reserve Your Stay</h3>
+                <button onclick="closeBookingModal()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+            
+            <div class="bg-emerald-50 p-4 rounded-lg mb-6">
+                <div class="flex items-center">
+                    <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mr-4">
+                        <i class="fas fa-bed text-emerald-600 text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 id="selectedRoomType" class="text-lg font-semibold text-emerald-800"></h4>
+                        <p id="selectedRoomPrice" class="text-emerald-600 font-medium"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <form id="modalBookingForm" onsubmit="submitModalBooking(event)">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                        <input type="text" id="modalFullName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                        <input type="email" id="modalEmail" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Room Type *</label>
+                    <select id="modalRoomType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" onchange="updateModalRoomSelection()">
+                        <option value="">Select Room Type</option>
+                        <option value="Deluxe Room" data-price="450">Deluxe Room - ₵450/night</option>
+                        <option value="Executive Suite" data-price="750">Executive Suite - ₵750/night</option>
+                        <option value="Presidential Suite" data-price="1200">Presidential Suite - ₵1,200/night</option>
+                    </select>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                        <input type="tel" id="modalPhone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Guests *</label>
+                        <select id="modalGuests" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            <option value="">Select Guests</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-in Date *</label>
+                        <input type="date" id="modalCheckinDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Check-out Date *</label>
+                        <input type="date" id="modalCheckoutDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                    <textarea id="modalSpecialRequests" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="Any special requests or preferences..."></textarea>
+                </div>
+                
+                <div id="modalBookingSummary" class="bg-emerald-50 p-6 rounded-lg mb-6 hidden">
+                    <h3 class="text-lg font-semibold text-emerald-800 mb-2">Booking Summary</h3>
+                    <div id="modalSummaryDetails" class="text-emerald-700"></div>
+                </div>
+                
+                <div class="flex gap-4">
+                    <button type="button" onclick="closeBookingModal()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-400 transition-colors">Cancel</button>
+                    <button type="submit" class="flex-1 bg-emerald-600 text-white py-3 px-6 rounded-lg hover:bg-emerald-700 transition-colors">Submit Reservation</button>
+                </div>
+                
+                <p class="text-sm text-gray-600 mt-4 text-center">
+                    * Your reservation request will be sent to our team for confirmation and pricing details.
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let selectedRoomData = {};
+
+        function openBooking(roomType, price) {
+            selectedRoomData = { roomType, price };
+            
+            // Update modal content
+            if (roomType && price > 0) {
+                document.getElementById('selectedRoomType').textContent = roomType;
+                document.getElementById('selectedRoomPrice').textContent = `₵${price}/night`;
+                document.getElementById('modalRoomType').value = roomType;
+                document.querySelector('.bg-emerald-50').style.display = 'block';
+            } else {
+                document.getElementById('selectedRoomType').textContent = 'Select Your Room';
+                document.getElementById('selectedRoomPrice').textContent = 'Choose from our luxury accommodations';
+                document.getElementById('modalRoomType').value = '';
+                document.querySelector('.bg-emerald-50').style.display = 'block';
+            }
+            
+            // Set minimum dates
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('modalCheckinDate').min = today;
+            document.getElementById('modalCheckoutDate').min = today;
+            
+            // Show modal
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function updateModalRoomSelection() {
+            const roomSelect = document.getElementById('modalRoomType');
+            const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+            
+            if (selectedOption.value) {
+                const roomType = selectedOption.value;
+                const price = parseInt(selectedOption.dataset.price);
+                
+                selectedRoomData = { roomType, price };
+                document.getElementById('selectedRoomType').textContent = roomType;
+                document.getElementById('selectedRoomPrice').textContent = `₵${price}/night`;
+                
+                updateModalBookingSummary();
+            } else {
+                document.getElementById('selectedRoomType').textContent = 'Select Your Room';
+                document.getElementById('selectedRoomPrice').textContent = 'Choose from our luxury accommodations';
+                selectedRoomData = { roomType: '', price: 0 };
+            }
+        }
+
+        function closeBookingModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+            document.getElementById('modalBookingForm').reset();
+            document.getElementById('modalBookingSummary').classList.add('hidden');
+        }
+
+        function openGallery(type) {
+            const modal = document.getElementById('galleryModal');
+            const title = document.getElementById('galleryTitle');
+            const content = document.getElementById('galleryContent');
+            
+            const galleries = {
+                rooms: {
+                    title: 'Luxury Rooms & Suites',
+                    images: [
+                        { name: 'Deluxe Room', src: 'https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Executive Suite', src: 'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Presidential Suite', src: 'https://images.unsplash.com/photo-1578683010236-d716f9a3f461?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Room Amenities', src: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                },
+                restaurant: {
+                    title: 'Fine Dining Restaurant',
+                    images: [
+                        { name: 'Main Dining Room', src: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Private Dining', src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Outdoor Terrace', src: 'https://images.unsplash.com/photo-1559329007-40df8a9345d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Bar & Lounge', src: 'https://images.unsplash.com/photo-1572116469696-31de0f17cc34?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                },
+                pool: {
+                    title: 'Swimming Pool & Recreation',
+                    images: [
+                        { name: 'Main Pool', src: 'https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Pool Deck', src: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Poolside Bar', src: 'https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Pool Cabanas', src: 'https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                },
+                spa: {
+                    title: 'Luxury Spa & Wellness',
+                    images: [
+                        { name: 'Treatment Rooms', src: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Relaxation Area', src: 'https://images.unsplash.com/photo-1596178065887-1198b6148b2b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Sauna & Steam', src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Fitness Center', src: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                },
+                exterior: {
+                    title: 'Resort Exterior & Architecture',
+                    images: [
+                        { name: 'Main Building', src: 'https://images.unsplash.com/photo-1564501049412-61c2a3083791?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Resort Entrance', src: 'https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Courtyard', src: 'https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Night View', src: 'https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                },
+                gardens: {
+                    title: 'Tropical Gardens & Grounds',
+                    images: [
+                        { name: 'Palm Gardens', src: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Flower Gardens', src: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Walking Paths', src: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' },
+                        { name: 'Water Features', src: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80' }
+                    ]
+                }
+            };
+            
+            const gallery = galleries[type];
+            title.textContent = gallery.title;
+            
+            content.innerHTML = gallery.images.map(img => `
+                <div class="h-64 rounded-lg overflow-hidden shadow-lg relative">
+                    <img src="${img.src}" alt="${img.name}" class="w-full h-full object-cover" onerror="this.src=''; this.alt='Image failed to load'; this.style.display='none';">
+                    <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white text-lg font-semibold">${img.name}</span>
+                    </div>
+                </div>
+            `).join('');
+            
+            modal.classList.add('active');
+        }
+
+        function closeGallery() {
+            document.getElementById('galleryModal').classList.remove('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Modal date change handlers
+        document.getElementById('modalCheckinDate').addEventListener('change', function() {
+            const checkinDate = new Date(this.value);
+            checkinDate.setDate(checkinDate.getDate() + 1);
+            document.getElementById('modalCheckoutDate').min = checkinDate.toISOString().split('T')[0];
+            updateModalBookingSummary();
+        });
+
+        document.getElementById('modalCheckoutDate').addEventListener('change', updateModalBookingSummary);
+
+        function updateModalBookingSummary() {
+            const checkinDate = document.getElementById('modalCheckinDate').value;
+            const checkoutDate = document.getElementById('modalCheckoutDate').value;
+            const summaryDiv = document.getElementById('modalBookingSummary');
+            const summaryDetails = document.getElementById('modalSummaryDetails');
+
+            if (checkinDate && checkoutDate && selectedRoomData.roomType && selectedRoomData.price > 0) {
+                const checkin = new Date(checkinDate);
+                const checkout = new Date(checkoutDate);
+                const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+                
+                if (nights > 0) {
+                    const totalPrice = nights * selectedRoomData.price;
+
+                    summaryDetails.innerHTML = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span>Room Type:</span>
+                                <span class="font-semibold">${selectedRoomData.roomType}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Check-in:</span>
+                                <span>${new Date(checkinDate).toLocaleDateString()}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Check-out:</span>
+                                <span>${new Date(checkoutDate).toLocaleDateString()}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span>Nights:</span>
+                                <span>${nights}</span>
+                            </div>
+                            <div class="flex justify-between border-t pt-2">
+                                <span class="font-semibold">Estimated Total:</span>
+                                <span class="font-bold text-emerald-600">₵${totalPrice.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `;
+                    summaryDiv.classList.remove('hidden');
+                } else {
+                    summaryDiv.classList.add('hidden');
+                }
+            } else {
+                summaryDiv.classList.add('hidden');
+            }
+        }
+
+        function submitModalBooking(event) {
+            event.preventDefault();
+            
+            // Get room type from dropdown if not pre-selected
+            const roomTypeFromDropdown = document.getElementById('modalRoomType').value;
+            const roomSelect = document.getElementById('modalRoomType');
+            const selectedOption = roomSelect.options[roomSelect.selectedIndex];
+            
+            let finalRoomType = selectedRoomData.roomType || roomTypeFromDropdown;
+            let finalPrice = selectedRoomData.price;
+            
+            if (!finalRoomType && selectedOption.value) {
+                finalRoomType = selectedOption.value;
+                finalPrice = parseInt(selectedOption.dataset.price);
+            }
+            
+            const formData = {
+                fullName: document.getElementById('modalFullName').value,
+                email: document.getElementById('modalEmail').value,
+                phone: document.getElementById('modalPhone').value,
+                roomType: finalRoomType,
+                checkinDate: document.getElementById('modalCheckinDate').value,
+                checkoutDate: document.getElementById('modalCheckoutDate').value,
+                guests: document.getElementById('modalGuests').value,
+                specialRequests: document.getElementById('modalSpecialRequests').value
+            };
+
+            // Calculate nights and total
+            const checkin = new Date(formData.checkinDate);
+            const checkout = new Date(formData.checkoutDate);
+            const nights = Math.ceil((checkout - checkin) / (1000 * 60 * 60 * 24));
+            const totalPrice = nights * finalPrice;
+
+            // Create email body
+            const emailBody = `New Hotel Reservation Request
+
+Guest Information:
+- Name: ${formData.fullName}
+- Email: ${formData.email}
+- Phone: ${formData.phone}
+
+Booking Details:
+- Room Type: ${formData.roomType}
+- Check-in Date: ${new Date(formData.checkinDate).toLocaleDateString()}
+- Check-out Date: ${new Date(formData.checkoutDate).toLocaleDateString()}
+- Number of Nights: ${nights}
+- Number of Guests: ${formData.guests}
+- Estimated Total: ₵${totalPrice.toLocaleString()} (${nights} nights × ₵${finalPrice})
+
+Special Requests:
+${formData.specialRequests || 'None'}
+
+Please confirm availability and provide final pricing details.`;
+
+            // Create mailto link and open immediately
+            const subject = `Hotel Reservation Request - ${formData.fullName}`;
+            const mailtoLink = `mailto:sereneresortandspa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            // Use window.location.href for better compatibility
+            window.location.href = mailtoLink;
+
+            // Close modal and show confirmation after a short delay
+            setTimeout(() => {
+                closeBookingModal();
+                showConfirmation();
+            }, 500);
+        }
+
+        function showConfirmation() {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content p-8 max-w-md text-center">
+                    <div class="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-check text-2xl text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Reservation Request Sent!</h3>
+                    <p class="text-gray-600 mb-6">Your booking request has been sent to our team. We'll contact you within 24 hours to confirm availability and provide final pricing details.</p>
+                    <button onclick="this.closest('.modal').remove()" class="bg-emerald-600 text-white px-6 py-2 rounded-lg hover:bg-emerald-700 transition-colors">Close</button>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Spa booking function
+        function openSpaBooking(treatmentType = '') {
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content p-8 max-w-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">Book Spa Treatment</h3>
+                        <button onclick="this.closest('.modal').remove()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    
+                    <form onsubmit="submitSpaBooking(event, this.closest('.modal'))">
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" name="fullName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" name="phone" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Treatment Type *</label>
+                                <select name="treatmentType" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                                    <option value="">Select Treatment</option>
+                                    <option value="Swedish Massage - ₵200" ${treatmentType === 'Massage Therapy' ? 'selected' : ''}>Swedish Massage - ₵200</option>
+                                    <option value="Deep Tissue Massage - ₵250" ${treatmentType === 'Massage Therapy' ? 'selected' : ''}>Deep Tissue Massage - ₵250</option>
+                                    <option value="Hot Stone Massage - ₵300" ${treatmentType === 'Massage Therapy' ? 'selected' : ''}>Hot Stone Massage - ₵300</option>
+                                    <option value="Couples Massage - ₵500" ${treatmentType === 'Massage Therapy' ? 'selected' : ''}>Couples Massage - ₵500</option>
+                                    <option value="Hydrating Facial - ₵150" ${treatmentType === 'Facial Treatment' ? 'selected' : ''}>Hydrating Facial - ₵150</option>
+                                    <option value="Anti-Aging Facial - ₵200" ${treatmentType === 'Facial Treatment' ? 'selected' : ''}>Anti-Aging Facial - ₵200</option>
+                                    <option value="Gold Facial - ₵350" ${treatmentType === 'Facial Treatment' ? 'selected' : ''}>Gold Facial - ₵350</option>
+                                    <option value="Half Day Retreat - ₵400" ${treatmentType === 'Wellness Package' ? 'selected' : ''}>Half Day Retreat - ₵400</option>
+                                    <option value="Full Day Spa - ₵650" ${treatmentType === 'Wellness Package' ? 'selected' : ''}>Full Day Spa - ₵650</option>
+                                    <option value="Detox Program - ₵1200" ${treatmentType === 'Wellness Package' ? 'selected' : ''}>Detox Program - ₵1200</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6 mb-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Date *</label>
+                                <input type="date" name="preferredDate" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Preferred Time *</label>
+                                <select name="preferredTime" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500">
+                                    <option value="">Select Time</option>
+                                    <option value="9:00 AM">9:00 AM</option>
+                                    <option value="10:00 AM">10:00 AM</option>
+                                    <option value="11:00 AM">11:00 AM</option>
+                                    <option value="12:00 PM">12:00 PM</option>
+                                    <option value="1:00 PM">1:00 PM</option>
+                                    <option value="2:00 PM">2:00 PM</option>
+                                    <option value="3:00 PM">3:00 PM</option>
+                                    <option value="4:00 PM">4:00 PM</option>
+                                    <option value="5:00 PM">5:00 PM</option>
+                                    <option value="6:00 PM">6:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Special Requests</label>
+                            <textarea name="specialRequests" rows="3" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500" placeholder="Any special requests or health conditions we should know about..."></textarea>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <button type="button" onclick="this.closest('.modal').remove()" class="flex-1 bg-gray-300 text-gray-700 py-3 px-6 rounded-lg hover:bg-gray-400 transition-colors">Cancel</button>
+                            <button type="submit" class="flex-1 bg-emerald-600 text-white py-3 px-6 rounded-lg hover:bg-emerald-700 transition-colors">Book Treatment</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            
+            // Set minimum date to today
+            const today = new Date().toISOString().split('T')[0];
+            modal.querySelector('input[name="preferredDate"]').min = today;
+        }
+
+        function submitSpaBooking(event, modal) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+
+            const emailBody = `New Spa Treatment Booking Request
+
+Client Information:
+- Name: ${data.fullName}
+- Email: ${data.email}
+- Phone: ${data.phone}
+
+Treatment Details:
+- Treatment: ${data.treatmentType}
+- Preferred Date: ${new Date(data.preferredDate).toLocaleDateString()}
+- Preferred Time: ${data.preferredTime}
+
+Special Requests:
+${data.specialRequests || 'None'}
+
+Please confirm availability and provide final details.`;
+
+            const subject = `Spa Booking Request - ${data.fullName}`;
+            const mailtoLink = `mailto:sereneresortandspa@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+            
+            window.location.href = mailtoLink;
+            
+            setTimeout(() => {
+                modal.remove();
+                showConfirmation();
+            }, 500);
+        }
+
+        // Menu viewing function
+        function openMenu(type) {
+            const menus = {
+                main: {
+                    title: 'Serene Restaurant Menu',
+                    sections: [
+                        {
+                            name: 'Breakfast (6:30 AM - 10:30 AM)',
+                            items: [
+                                'Continental Breakfast - ₵45',
+                                'Full English Breakfast - ₵65',
+                                'Ghanaian Breakfast (Waakye) - ₵35',
+                                'Fresh Fruit Platter - ₵25',
+                                'Pancakes with Syrup - ₵30'
+                            ]
+                        },
+                        {
+                            name: 'Lunch & Dinner (12:00 PM - 10:30 PM)',
+                            items: [
+                                'Grilled Tilapia with Jollof Rice - ₵85',
+                                'Beef Steak with Vegetables - ₵120',
+                                'Chicken Curry with Rice - ₵75',
+                                'Vegetarian Pasta - ₵60',
+                                'Local Banku with Grilled Fish - ₵70',
+                                'International Buffet - ₵95'
+                            ]
+                        }
+                    ]
+                },
+                bar: {
+                    title: 'Aqua Pool Bar Menu',
+                    sections: [
+                        {
+                            name: 'Cocktails & Beverages',
+                            items: [
+                                'Tropical Punch - ₵25',
+                                'Pina Colada - ₵30',
+                                'Local Palm Wine - ₵20',
+                                'Fresh Coconut Water - ₵15',
+                                'Smoothies (Various) - ₵22'
+                            ]
+                        },
+                        {
+                            name: 'Light Meals & Snacks',
+                            items: [
+                                'Club Sandwich - ₵40',
+                                'Grilled Chicken Salad - ₵45',
+                                'Fish & Chips - ₵50',
+                                'Fruit Kebabs - ₵18',
+                                'Local Kelewele - ₵15'
+                            ]
+                        }
+                    ]
+                },
+                room: {
+                    title: '24/7 Room Service Menu',
+                    sections: [
+                        {
+                            name: 'Available Anytime',
+                            items: [
+                                'Continental Breakfast - ₵50',
+                                'Sandwich Selection - ₵35-45',
+                                'Pasta Dishes - ₵65-85',
+                                'Local Dishes - ₵60-90',
+                                'International Cuisine - ₵80-150',
+                                'Desserts & Beverages - ₵15-35'
+                            ]
+                        }
+                    ]
+                }
+            };
+
+            const menu = menus[type];
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content p-8 max-w-3xl max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">${menu.title}</h3>
+                        <button onclick="this.closest('.modal').remove()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    
+                    ${menu.sections.map(section => `
+                        <div class="mb-8">
+                            <h4 class="text-xl font-semibold text-emerald-600 mb-4">${section.name}</h4>
+                            <div class="grid gap-3">
+                                ${section.items.map(item => `
+                                    <div class="flex justify-between items-center p-3 bg-gray-50 rounded-lg">
+                                        <span>${item.split(' - ')[0]}</span>
+                                        <span class="font-semibold text-emerald-600">${item.split(' - ')[1]}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `).join('')}
+                    
+                    <div class="text-center mt-8">
+                        <p class="text-gray-600 mb-4">Ready to order or make a reservation?</p>
+                        <button onclick="this.closest('.modal').remove(); openBooking('', 0)" class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors">Make Reservation</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Activity details function
+        function openActivityDetails(type) {
+            const activities = {
+                water: {
+                    title: 'Water Sports & Pool Activities',
+                    description: 'Dive into fun with our exciting water activities',
+                    activities: [
+                        'Olympic-size swimming pool',
+                        'Water aerobics classes (Daily 8AM & 5PM)',
+                        'Pool volleyball and games',
+                        'Swimming lessons for beginners',
+                        'Poolside relaxation areas',
+                        'Kids splash zone'
+                    ]
+                },
+                cultural: {
+                    title: 'Cultural Tours & Experiences',
+                    description: 'Discover the rich culture and history of Ghana',
+                    activities: [
+                        'Makola Market tour',
+                        'National Museum visit',
+                        'Art Centre exploration',
+                        'Traditional drumming lessons',
+                        'Local craft workshops',
+                        'Historical site visits'
+                    ]
+                },
+                fitness: {
+                    title: 'Fitness & Wellness Activities',
+                    description: 'Stay active and healthy during your stay',
+                    activities: [
+                        'Fully equipped fitness center',
+                        'Morning yoga sessions (7AM daily)',
+                        'Evening meditation (6PM daily)',
+                        'Personal training available',
+                        'Outdoor jogging paths',
+                        'Wellness consultations'
+                    ]
+                },
+                entertainment: {
+                    title: 'Entertainment & Events',
+                    description: 'Enjoy live entertainment and cultural shows',
+                    activities: [
+                        'Live music performances (Weekends)',
+                        'Traditional dance shows',
+                        'Game nights and trivia',
+                        'Cultural festivals',
+                        'DJ nights at the pool bar',
+                        'Private event hosting'
+                    ]
+                }
+            };
+
+            const activity = activities[type];
+            const modal = document.createElement('div');
+            modal.className = 'modal active';
+            modal.innerHTML = `
+                <div class="modal-content p-8 max-w-2xl">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold">${activity.title}</h3>
+                        <button onclick="this.closest('.modal').remove()" class="text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+                    </div>
+                    
+                    <p class="text-lg text-gray-600 mb-6">${activity.description}</p>
+                    
+                    <div class="space-y-3 mb-8">
+                        ${activity.activities.map(item => `
+                            <div class="flex items-center p-3 bg-emerald-50 rounded-lg">
+                                <div class="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center mr-4">
+                                    <i class="fas fa-check text-emerald-600"></i>
+                                </div>
+                                <span>${item}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-gray-600 mb-4">Interested in joining these activities?</p>
+                        <button onclick="this.closest('.modal').remove(); openBooking('', 0)" class="bg-emerald-600 text-white px-6 py-3 rounded-lg hover:bg-emerald-700 transition-colors">Book Your Stay</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('galleryModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeGallery();
+            }
+        });
+
+        document.getElementById('bookingModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeBookingModal();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'974e53d7f721933f',t:'MTc1NjE1ODg2Mi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
